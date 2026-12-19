@@ -1419,3 +1419,62 @@ body.mode-kid .poem-char.is-first:not(.found) {
     justify-content: center;
   }
 }
+
+/* 主題分類篩選列（10 案快速切換） */
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.filter-pill {
+  border: 1.5px solid var(--border);
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-family: var(--font-sans);
+  font-size: 0.86rem;
+  font-weight: 700;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-pill:hover:not(.active) {
+  background: var(--paper-warm);
+  border-color: var(--brass);
+}
+
+.filter-pill.active {
+  background: var(--ink);
+  color: #fcf6e6;
+  border-color: var(--ink);
+  box-shadow: 0 3px 10px rgba(44, 36, 29, 0.2);
+}
+
+.folder-cat-badge {
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 2px 9px;
+  border-radius: 6px;
+  margin-right: 6px;
+}
+
+.folder-cat-badge.cat-history {
+  background: #faebe3;
+  color: #8c341d;
+  border: 1px solid #e3bfb0;
+}
+
+.folder-cat-badge.cat-science {
+  background: #e4f0e8;
+  color: #25573c;
+  border: 1px solid #a9ccb6;
+}
+
+.folder-cat-badge.cat-daily {
+  background: #eae8f5;
+  color: #3f386b;
+  border: 1px solid #c2bddb;
+}

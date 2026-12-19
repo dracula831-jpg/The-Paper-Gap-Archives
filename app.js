@@ -1,6 +1,6 @@
 // ==========================================================================
 // 紙隙檔案室 (The Paper-Gap Archives) - 遊戲主邏輯 (app.js)
-// 零外部相依・支援 Web Audio 擬真音效・Web Speech API (zh-TW) 語音朗讀
+// 完整資料驅動支援 10+ 案件・Web Audio 擬真音效・Web Speech API (zh-TW) 語音朗讀
 // ==========================================================================
 (function () {
   "use strict";
@@ -9,20 +9,19 @@
   const STORAGE_KEY = "paper_gap_archives_v1";
 
   const state = {
-    playMode: "kid",       // "kid" | "adult"
+    playMode: "kid",        // "kid" | "adult"
     fontLarge: false,
     sfxOn: true,
-    solvedCases: [],       // case IDs
-    progressByCase: {},    // { [caseId]: { unlockedIdx, foundClues: [], stageDone: {} } }
+    activeCategory: "all",  // "all" | "台灣歷史" | "科普觀察" | "日常推理"
+    solvedCases: [],        // case IDs
+    progressByCase: {},     // { [caseId]: { unlockedIdx, foundClues: [], stageDone: {} } }
 
     activeCaseId: null,
     activeStageIdx: 0,
-    missCount: {},         // { [stageKey]: number }
-    contradictPickDone: false,
+    missCount: {},          // { [stageKey]: number }
     acrosticFoundLines: {}, // { [caseId]: number[] }
-    clockHour: 3,
-    clockMinute: 15,
-    dispatchSelections: {}
+    clockByCase: {},        // { [caseId]: { hour, minute } }
+    dispatchSelections: {}  // { [caseId]: { [key]: string } }
   };
 
   // ========================================================================
@@ -146,16 +145,16 @@
     if (!ctx) return;
     const count = times || 2;
     for (let i = 0; i < count; i++) {
-      const start = ctx.currentTime + i * 0.42;
+      const start = ctx.currentTime + i * 0.38;
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = "sine";
       osc.frequency.setValueAtTime(659.25, start);
       gain.gain.setValueAtTime(0.2, start);
-      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.7);
+      gain.gain.exponentialRampToValueAtTime(0.001, start + 0.65);
       osc.connect(gain).connect(ctx.destination);
       osc.start(start);
-      osc.stop(start + 0.72);
+      osc.stop(start + 0.68);
     }
   }
 
@@ -174,7 +173,6 @@
     thud.start(now);
     thud.stop(now + 0.24);
 
-    // 和弦餘韻
     [523.25, 659.25, 783.99].forEach((freq, idx) => {
       const osc = ctx.createOscillator();
       const g = ctx.createGain();
@@ -277,19 +275,54 @@
     return null;
   }
 
+  function getCategoryClass(cat) {
+    if (cat === "台灣歷史") return "cat-history";
+    if (cat === "科普觀察") return "cat-science";
+    return "cat-daily";
+  }
+
+  function updateFilterButtons() {
+    const bar = document.getElementById("category-filter-bar");
+    if (!bar) return;
+    const counts = {
+      all: CASES.length,
+      "台灣歷史": CASES.filter((c) => c.category === "台灣歷史").length,
+      "科普觀察": CASES.filter((c) => c.category === "科普觀察").length,
+      "日常推理": CASES.filter((c) => c.category === "日常推理").length
+    };
+    const labels = {
+      all: `📂 全部案件 (${counts.all})`,
+      "台灣歷史": `🏛️ 台灣歷史謎團 (${counts["台灣歷史"]})`,
+      "科普觀察": `🔬 科普自然觀察 (${counts["科普觀察"]})`,
+      "日常推理": `🔎 日常懸疑推理 (${counts["日常推理"]})`
+    };
+    bar.querySelectorAll(".filter-pill").forEach((btn) => {
+      const cat = btn.dataset.cat;
+      if (labels[cat]) btn.textContent = labels[cat];
+      btn.classList.toggle("active", cat === state.activeCategory);
+    });
+  }
+
   // ========================================================================
   // 大廳渲染
   // ========================================================================
   function renderLobby() {
     applyGlobalPreferences();
+    updateFilterButtons();
     const grid = document.getElementById("case-grid");
     grid.innerHTML = "";
 
-    CASES.forEach((c) => {
+    const visibleCases =
+      state.activeCategory === "all"
+        ? CASES
+        : CASES.filter((c) => c.category === state.activeCategory);
+
+    visibleCases.forEach((c) => {
       const isSolved = state.solvedCases.includes(c.id);
       const prog = state.progressByCase[c.id];
       const inProgress = !isSolved && prog && prog.unlockedIdx > 0;
       const btnText = isSolved ? "重溫此案卷" : inProgress ? "繼續調查 →" : "拆封閱讀 →";
+      const catLabel = c.category || "日常推理";
 
       const card = document.createElement("article");
       card.className = "case-folder";
@@ -297,7 +330,10 @@
       card.innerHTML = `
         <div class="folder-top">
           <span class="folder-icon">${c.themeIcon}</span>
-          <span class="folder-difficulty">${c.difficulty}</span>
+          <div>
+            <span class="folder-cat-badge ${getCategoryClass(catLabel)}">${catLabel}</span>
+            <span class="folder-difficulty">${c.difficulty}</span>
+          </div>
         </div>
         <h4>${c.title}</h4>
         <p>${c.teaser}</p>
@@ -326,8 +362,6 @@
     state.activeCaseId = caseId;
     const prog = ensureCaseProgress(caseId);
     state.activeStageIdx = typeof jumpStageIdx === "number" ? jumpStageIdx : prog.unlockedIdx;
-    state.contradictPickDone = false;
-    state.dispatchSelections = {};
     switchView("case");
     renderWorkspace();
   }
@@ -347,7 +381,6 @@
         if (idx === state.activeStageIdx) return;
         playPaperRustle();
         state.activeStageIdx = idx;
-        state.contradictPickDone = false;
         renderWorkspace();
       });
       strip.appendChild(btn);
@@ -404,7 +437,6 @@
       const hintBox = document.getElementById("hint-box");
       hintBox.textContent = `💡 小幫手：${stageObj.hint}`;
       hintBox.classList.remove("hidden");
-      // 親子模式下柔和呼吸提示尚未找到的關鍵句
       document.querySelectorAll(".clue-span").forEach((el) => {
         const cid = el.dataset.clueId;
         if (stageObj.requiredClues.includes(cid) && !el.classList.contains("clue-found")) {
@@ -445,7 +477,6 @@
       } else {
         playPaperRustle();
         state.activeStageIdx = stageIdx + 1;
-        state.contradictPickDone = false;
         renderWorkspace();
       }
     };
@@ -457,7 +488,6 @@
 
     stageObj.paragraphs.forEach((raw) => {
       const p = document.createElement("p");
-      // 解析 [[clueId|顯示文字]] 標記
       const tokenRegex = /\[\[([^|\]]+)\|([^\]]+)\]\]/g;
       let lastIndex = 0;
       let match;
@@ -503,7 +533,6 @@
             return;
           }
 
-          // 一般 highlight 階段
           playHighlighter();
           span.classList.remove("hint-glow");
           span.classList.add("clue-found");
@@ -531,7 +560,7 @@
   }
 
   // ========================================================================
-  // 特殊機關渲染器
+  // 特殊機關渲染器（完全資料驅動）
   // ========================================================================
   function renderContradictionTray(caseObj, prog, stageObj, stageKey) {
     const box = document.getElementById("special-mechanic-container");
@@ -543,6 +572,13 @@
     wrap.innerHTML = `<strong>⚔️ ${stageObj.contradictPrompt}</strong>`;
     const grid = document.createElement("div");
     grid.className = "proof-card-grid";
+
+    const okMsg =
+      stageObj.contradictSuccessMsg ||
+      "🎯 正中要害！你用夾板上的證據直接拆穿了矛盾之處！下一份檔案已解鎖。";
+    const warnMsg =
+      stageObj.contradictWrongMsg ||
+      "這張線索跟剛才的破綻還沒有直接衝突喔，再挑一張最直接能戳破它的證據卡！";
 
     stageObj.contradictOptions.forEach((cid) => {
       const meta = findClueMeta(caseObj, cid);
@@ -557,12 +593,12 @@
           playSealStamp();
           btn.classList.add("correct");
           grid.querySelectorAll("button").forEach((b) => (b.disabled = true));
-          setFeedback("ok", "🎯 正中要害！警衛紀錄說 19:40 就下大暴雨，直接拆穿了他「八點半晚風乾爽」的謊言！下一份書套便條已解鎖。");
+          setFeedback("ok", okMsg);
           markStageComplete(caseObj, prog, stageObj, state.activeStageIdx);
         } else {
           btn.classList.add("miss-shake");
           setTimeout(() => btn.classList.remove("miss-shake"), 350);
-          setFeedback("warn", "這張線索跟「八點半晚風乾爽」沒有直接打架喔，再挑一張跟天氣有關的紀錄卡！");
+          setFeedback("warn", warnMsg);
           registerMiss(stageKey, stageObj);
         }
       });
@@ -634,6 +670,10 @@
     const linesWrap = document.createElement("div");
     linesWrap.className = "poem-lines-wrap";
 
+    const decodedStr = stageObj.poemLines.map((l) => l[0]).join("・");
+    const okMsg =
+      stageObj.acrosticSuccessMsg || `✨ 藏頭暗號解開了！「${decodedStr}」——快把這張線索收進夾板！`;
+
     stageObj.poemLines.forEach((line, lineIdx) => {
       const row = document.createElement("div");
       row.className = "poem-line";
@@ -651,7 +691,7 @@
             renderAcrosticMechanic(caseObj, prog, stageObj, stageKey);
             if (foundSet.size === stageObj.poemLines.length) {
               addClueToProgress(prog, stageObj.acrosticClue.id);
-              setFeedback("ok", "✨ 藏頭暗號解開了！「南・側・礁・洞・退・潮」——原來寫瓶中信的人早把地點藏進詩裡了！");
+              setFeedback("ok", okMsg);
               markStageComplete(caseObj, prog, stageObj, state.activeStageIdx);
             } else {
               setFeedback("ok", `找到第 ${lineIdx + 1} 行首字「${ch}」！還剩 ${stageObj.poemLines.length - foundSet.size} 行。`);
@@ -686,7 +726,7 @@
     }).join("");
 
     return `
-      <svg viewBox="0 0 180 180" width="180" height="180" aria-label="互動老掛鐘錶盤">
+      <svg viewBox="0 0 180 180" width="180" height="180" aria-label="互動時鐘錶盤">
         <g transform="translate(90,90)">
           <circle cx="0" cy="0" r="84" fill="#fffaf0" stroke="#8a6230" stroke-width="6"/>
           ${ticks}
@@ -705,17 +745,26 @@
   function renderTimeLockMechanic(caseObj, prog, stageObj, stageKey) {
     const box = document.getElementById("special-mechanic-container");
     const done = Boolean(prog.stageDone[stageObj.id]);
-    if (done) {
-      state.clockHour = stageObj.targetHour;
-      state.clockMinute = stageObj.targetMinute;
+    if (!state.clockByCase[caseObj.id]) {
+      state.clockByCase[caseObj.id] = {
+        hour: typeof stageObj.startHour === "number" ? stageObj.startHour : 3,
+        minute: typeof stageObj.startMinute === "number" ? stageObj.startMinute : 15
+      };
     }
-    const hh = String(state.clockHour).padStart(2, "0");
-    const mm = String(state.clockMinute).padStart(2, "0");
+    const clk = state.clockByCase[caseObj.id];
+    if (done) {
+      clk.hour = stageObj.targetHour;
+      clk.minute = stageObj.targetMinute;
+    }
+    const hh = String(clk.hour).padStart(2, "0");
+    const mm = String(clk.minute).padStart(2, "0");
+    const submitLabel = stageObj.submitLabel || "🔔 確認撥定時間";
+    const doneLabel = stageObj.doneLabel || "✓ 時間鎖已解開";
 
     box.innerHTML = `
       <div class="mechanic-box">
         <div class="clock-lock-wrap">
-          <div id="clock-svg-holder">${buildAnalogClockSvg(state.clockHour, state.clockMinute)}</div>
+          <div id="clock-svg-holder">${buildAnalogClockSvg(clk.hour, clk.minute)}</div>
           <div class="clock-controls">
             <div class="digital-readout">${hh} : ${mm}</div>
             <div class="dial-steppers">
@@ -735,7 +784,7 @@
               </div>
             </div>
             <button class="btn-wax-primary" id="btn-unlock-clock" type="button" ${done ? "disabled" : ""}>
-              ${done ? "✓ 銅鎖已解開" : "🔔 確認撥定時間"}
+              ${done ? doneLabel : submitLabel}
             </button>
           </div>
         </div>
@@ -746,32 +795,34 @@
 
     document.getElementById("btn-h-minus").onclick = () => {
       playSoftTap();
-      state.clockHour = (state.clockHour + 11) % 12 || 12;
+      clk.hour = (clk.hour + 11) % 12 || 12;
       renderTimeLockMechanic(caseObj, prog, stageObj, stageKey);
     };
     document.getElementById("btn-h-plus").onclick = () => {
       playSoftTap();
-      state.clockHour = (state.clockHour % 12) + 1;
+      clk.hour = (clk.hour % 12) + 1;
       renderTimeLockMechanic(caseObj, prog, stageObj, stageKey);
     };
     document.getElementById("btn-m-minus").onclick = () => {
       playSoftTap();
-      state.clockMinute = (state.clockMinute + 55) % 60;
+      clk.minute = (clk.minute + 55) % 60;
       renderTimeLockMechanic(caseObj, prog, stageObj, stageKey);
     };
     document.getElementById("btn-m-plus").onclick = () => {
       playSoftTap();
-      state.clockMinute = (state.clockMinute + 5) % 60;
+      clk.minute = (clk.minute + 5) % 60;
       renderTimeLockMechanic(caseObj, prog, stageObj, stageKey);
     };
     document.getElementById("btn-unlock-clock").onclick = () => {
-      if (state.clockHour === stageObj.targetHour && state.clockMinute === stageObj.targetMinute) {
-        playBellChime(2);
-        setFeedback("ok", "噹——噹——！老銅鎖咔噠一聲打開了！4 下減 2 下＝02:00，電子鬧鐘 02:40 減 40 分＝02:00，完美吻合！");
+      if (clk.hour === stageObj.targetHour && clk.minute === stageObj.targetMinute) {
+        playBellChime(stageObj.bellCount || 2);
+        const okMsg = stageObj.successMsg || `🔔 時刻 ${hh}:${mm} 完全吻合，時間鎖解開了！`;
+        setFeedback("ok", okMsg);
         markStageComplete(caseObj, prog, stageObj, state.activeStageIdx);
         renderTimeLockMechanic(caseObj, prog, stageObj, stageKey);
       } else {
-        setFeedback("warn", `目前撥在 ${hh}:${mm}，銅鎖還沒有動靜。檢查看看：4 − 2＝？以及 02:40 − 40 分＝？`);
+        const rawWarn = stageObj.wrongMsg || "目前撥在 {time}，時間鎖還沒有動靜，再核對一下線索喔！";
+        setFeedback("warn", rawWarn.replace("{time}", `${hh}:${mm}`));
         registerMiss(stageKey, stageObj);
       }
     };
@@ -822,11 +873,13 @@
     sendBtn.type = "button";
     sendBtn.className = "btn-wax-primary";
     sendBtn.disabled = done;
-    sendBtn.textContent = done ? "✓ 救援座標已發出" : "🚤 發出海上救援派遣令";
+    sendBtn.textContent = done
+      ? stageObj.doneLabel || "✓ 任務確認單已完成"
+      : stageObj.submitLabel || "📋 蓋章送出任務單";
     sendBtn.addEventListener("click", () => {
       const missing = stageObj.dispatchFields.filter((f) => !sel[f.key]);
       if (missing.length > 0) {
-        setFeedback("warn", `還有欄位沒選喔！請把三個欄位都蓋上選擇再出發。`);
+        setFeedback("warn", "還有欄位沒選喔！請把三個欄位都蓋上選擇再送出。");
         return;
       }
       const wrong = stageObj.dispatchFields.find((f) => sel[f.key] !== f.answer);
@@ -836,7 +889,7 @@
         return;
       }
       playSealStamp();
-      setFeedback("ok", "🎯 座標、潮汐時段與確認記號全部正確！海巡橡皮艇於上午 10:30 準時抵達南側礁洞！");
+      setFeedback("ok", stageObj.successMsg || "🎯 三個欄位全數核對正確！任務圓滿完成！");
       markStageComplete(caseObj, prog, stageObj, state.activeStageIdx);
       renderDispatchMechanic(caseObj, prog, stageObj, stageKey);
     });
@@ -848,6 +901,7 @@
   }
 
   function renderWorkspace() {
+    stopSpeaking();
     const caseObj = getCaseById(state.activeCaseId);
     if (!caseObj) return;
     const prog = ensureCaseProgress(caseObj.id);
@@ -867,7 +921,7 @@
       deduce: "⚖️",
       acrostic: "📜",
       time_lock: "🕰️",
-      dispatch: "🚤"
+      dispatch: "📋"
     };
     document.getElementById("task-icon").textContent = iconMap[stageObj.taskType] || "🔍";
     document.getElementById("task-title").textContent = stageObj.taskTitle;
@@ -945,7 +999,6 @@
       switchView("lobby");
     };
 
-    // 重新觸發火漆章動畫
     const stamp = document.getElementById("wax-stamp-anim");
     stamp.style.animation = "none";
     void stamp.offsetWidth;
@@ -979,6 +1032,14 @@
       });
     });
 
+    document.querySelectorAll("#category-filter-bar .filter-pill").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        playSoftTap();
+        state.activeCategory = btn.dataset.cat;
+        renderLobby();
+      });
+    });
+
     document.getElementById("btn-font-toggle").addEventListener("click", () => {
       playSoftTap();
       state.fontLarge = !state.fontLarge;
@@ -998,6 +1059,8 @@
       state.solvedCases = [];
       state.progressByCase = {};
       state.acrosticFoundLines = {};
+      state.clockByCase = {};
+      state.dispatchSelections = {};
       state.missCount = {};
       saveState();
       playPaperRustle();
