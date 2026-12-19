@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>紙隙檔案室｜The Paper-Gap Archives</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="mode-kid">
+  <div class="app-shell">
+    <!-- 頂部檔案室導覽列 -->
+    <header class="topbar">
+      <div class="brand" id="btn-home" role="button" tabindex="0" title="回到檔案室桌面">
+        <div class="brand-seal" aria-hidden="true">紙</div>
+        <div class="brand-text">
+          <h1>紙隙檔案室</h1>
+          <span class="brand-sub">THE PAPER-GAP ARCHIVES</span>
+        </div>
+      </div>
+
+      <!-- 親子提示 / 大人偵探 雙模式切換 -->
+      <div class="mode-switcher" role="group" aria-label="閱讀提示模式">
+        <button class="mode-btn active" id="btn-mode-kid" data-playmode="kid" title="線索句帶極淡虛線，卡關 2 次提供溫柔提示">
+          🌱 親子提示模式
+        </button>
+        <button class="mode-btn" id="btn-mode-adult" data-playmode="adult" title="純淨文本，完全靠細讀與邏輯推理">
+          🔍 大人偵探模式
+        </button>
+      </div>
+
+      <div class="topbar-tools">
+        <button class="tool-btn" id="btn-font-toggle" title="切換大字閱讀模式">A+</button>
+        <button class="tool-btn" id="btn-sfx-toggle" title="開啟或關閉翻紙與蓋章音效">🔊</button>
+        <div class="progress-badge" title="已解開並蓋上火漆章的檔案數">
+          <span class="wax-dot" aria-hidden="true"></span>
+          <span id="solved-counter">已結案 0 / 3</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-container">
+      <!-- 1. 檔案室桌面（大廳 Lobby） -->
+      <section id="view-lobby" class="view active">
+        <div class="desk-hero">
+          <div class="desk-hero-copy">
+            <span class="hero-kicker">原創繁體中文・互動閱讀懸疑解謎</span>
+            <h2>答案不在選擇題裡，藏在紙張的縫隙間。</h2>
+            <p>
+              別急著掃描找答案！點開泛黃的便條、圖表與瓶中信，親手用滑鼠或手指<strong>在文字裡畫出證據</strong>、
+              <strong>跨檔案抓出矛盾</strong>，再轉動時鐘與密碼鎖。國小中年級可以跟著提示自己破案，大人也能切成純淨模式來一場硬派細讀！
+            </p>
+            <div class="desk-tips">
+              <span>🎧 支援 zh-TW 語音朗讀</span>
+              <span>🖍️ 螢光筆畫線互動</span>
+              <span>💾 自動儲存本機進度</span>
+            </div>
+          </div>
+          <div class="desk-emblem" aria-hidden="true">
+            <div class="mini-paper mp-1"></div>
+            <div class="mini-paper mp-2">
+              <div class="mini-seal">密</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="section-bar">
+          <h3>📁 待拆封的案卷夾</h3>
+          <button class="btn-link" id="btn-reset-progress" type="button">重置所有進度</button>
+        </div>
+
+        <div class="case-grid" id="case-grid"></div>
+      </section>
+
+      <!-- 2. 案件閱讀解謎工作台（Case Workspace） -->
+      <section id="view-case" class="view">
+        <div class="case-topbar">
+          <button class="btn-paper-nav" id="btn-back-lobby" type="button">← 返回桌面</button>
+          <div class="case-meta-header">
+            <span class="case-code-tag" id="ws-case-code">ARCHIVE-001</span>
+            <h2 id="ws-case-title">消失的第 7 頁</h2>
+          </div>
+          <div class="stage-strip" id="stage-strip" role="tablist" aria-label="已解鎖檔案分頁"></div>
+        </div>
+
+        <div class="desk-layout">
+          <!-- 左側主文件紙張區 -->
+          <div class="paper-column">
+            <article class="document-sheet" id="document-sheet">
+              <div class="paperclip" aria-hidden="true"></div>
+              <div class="doc-header">
+                <div class="doc-header-info">
+                  <span class="doc-type-tag" id="doc-type-tag">緊急手寫便條</span>
+                  <span class="doc-date" id="doc-date">2026-10-15</span>
+                  <span class="doc-author" id="doc-author">林館長</span>
+                </div>
+                <button class="btn-read-aloud" id="btn-read-aloud" type="button" title="使用瀏覽器語音朗讀這一頁">
+                  🔊 朗讀此頁
+                </button>
+              </div>
+
+              <!-- 任務指引橫幅 -->
+              <div class="task-banner" id="task-banner">
+                <span class="task-icon" id="task-icon">🖍️</span>
+                <p id="task-title"></p>
+              </div>
+
+              <!-- 溫柔提示盒（親子模式連點錯 2 次或主動求救出現） -->
+              <div class="hint-box hidden" id="hint-box"></div>
+
+              <!-- 專屬 SVG 圖表或記錄卡容器 -->
+              <div id="doc-diagram-container"></div>
+
+              <!-- 正文閱讀段落（含可點擊線索句） -->
+              <div class="doc-prose" id="doc-prose"></div>
+
+              <!-- 特殊互動機關容器（藏頭詩 / 矛盾對質 / 推理單選 / 時鐘鎖 / 救援派遣台） -->
+              <div id="special-mechanic-container"></div>
+
+              <!-- 即時回饋橫幅 -->
+              <div class="feedback-bar hidden" id="doc-feedback"></div>
+
+              <!-- 前往下一份檔案按鈕 -->
+              <div class="doc-footer-nav">
+                <button class="btn-stamp-next hidden" id="btn-next-stage" type="button">
+                  打開下一份檔案 →
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <!-- 右側／下方 證據夾板 -->
+          <aside class="clipboard-panel" aria-label="證據夾板">
+            <div class="clipboard-clip" aria-hidden="true"></div>
+            <div class="clipboard-head">
+              <h3>📋 證據夾板</h3>
+              <span class="clue-count-pill" id="clue-count-pill">0 件線索</span>
+            </div>
+            <p class="clipboard-sub">點選已收集的線索卡，可隨時翻回原件對照細節。</p>
+            <div class="evidence-list" id="evidence-list">
+              <div class="evidence-empty">在紙張裡找到關鍵句子，線索會自動夾在這裡。</div>
+            </div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- 3. 結案火漆章＆親子共讀討論卡 -->
+      <section id="view-epilogue" class="view">
+        <article class="epilogue-sheet">
+          <div class="wax-stamp-wrap">
+            <div class="wax-stamp-big" id="wax-stamp-anim">已結案<br/><span>CLOSED</span></div>
+          </div>
+
+          <span class="epilogue-code" id="epi-case-code">ARCHIVE-001 · 結案報告</span>
+          <h2 id="epi-title">一場溫柔的秘密搶救！</h2>
+          <div class="epi-story" id="epi-body"></div>
+
+          <div class="epi-cards">
+            <div class="epi-card discussion-card">
+              <h3>💬 大人與小孩的共讀討論</h3>
+              <ul id="epi-discussions"></ul>
+            </div>
+            <div class="epi-card science-card">
+              <h3 id="epi-science-title">真實知識小彩蛋</h3>
+              <p id="epi-science-body"></p>
+              <div class="keyword-pill-row" id="epi-keywords"></div>
+            </div>
+          </div>
+
+          <div class="epi-actions">
+            <button class="btn-paper-nav" id="btn-epi-review" type="button">📖 回頭重讀檔案</button>
+            <button class="btn-wax-primary" id="btn-epi-lobby" type="button">返回檔案室桌面</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>紙隙檔案室 The Paper-Gap Archives · 支援 GitHub Pages 單一網址部署，可於 cases.js 自由擴充新案件</p>
+    </footer>
+  </div>
+
+  <script src="cases.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
