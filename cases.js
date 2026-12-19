@@ -1,6 +1,6 @@
 // ==========================================================================
 // 紙隙檔案室 (The Paper-Gap Archives) - 獨立案件資料庫 (cases.js)
-// 完整收錄 10 樁原創繁體中文懸疑閱讀案件（台灣歷史謎團 × 科普觀察 × 日常推理）
+// 完整收錄 11 樁原創繁體中文懸疑閱讀案件（台灣歷史謎團 × 科普觀察 × 日常推理）
 // 在 window.CASE_DATA 陣列末端新增物件，大廳與篩選計數就會自動更新！
 // ==========================================================================
 window.CASE_DATA = [
@@ -1649,6 +1649,196 @@ window.CASE_DATA = [
       "scienceNoteTitle": "真實台灣生態彩蛋：從三百隻到超過七千隻的保育奇蹟！",
       "scienceNote": "1980 年代末期，全世界記錄到的黑面琵鷺曾經只剩下不到 300 隻，差點在地球上滅絕！但在台灣（尤其是台南七股、四草與高雄茄萣）以及東亞各國數十年來守護濕地、推動生態友善魚塭後，近年全球普查數量已經突破 6,900～7,000 隻，其中超過一半每年冬天都選擇住在台灣，是國際保育界津津樂道的奇蹟！",
       "keywords": "黑面琵鷺 · 七股濕地 · 候鳥遷徙 · 觸覺覓食"
+    }
+  },
+  {
+    "id": "ARCHIVE-011",
+    "code": "ARCHIVE-011",
+    "category": "台灣歷史",
+    "title": "北門鎖鑰的沉默大砲",
+    "difficulty": "挑戰・雙重解密",
+    "stars": 3,
+    "themeIcon": "🏰",
+    "curiosityTag": "清法戰爭・建築密碼",
+    "readTime": "約 6 分鐘",
+    "teaser": "淡水山丘上的「北門鎖鑰」滬尾礮臺，被好多人誤以為曾在清法戰爭開砲打敗法軍！可是一翻開 1884 年的戰報與一張門額詩籤，它竟然藏著一個天大的時間秘密……",
+    "stages": [
+      {
+        "id": "doc-11-1",
+        "tabLabel": "檔案一｜礮臺詩籤",
+        "docType": "夾在導覽摺頁的詩籤",
+        "docDate": "淡水古蹟探訪",
+        "author": "老管理員 留紙",
+        "taskType": "acrostic",
+        "taskTitle": "這首六行詩藏著淡水滬尾礮臺的「鎮守名號」！把每一行的第 1 個字依序點出來解碼吧！",
+        "hint": "提示：只看每一行「最左邊的第 1 個字」，由上往下連成六個字喔！",
+        "diagram": "",
+        "requiredClues": [
+          "c11-acrostic"
+        ],
+        "poemLines": [
+          "淡江暮色映照著安靜的草坡，",
+          "水面上曾漂過遠洋艦隊的煙霧，",
+          "北望山丘卻找不著高高的磚牆，",
+          "門額石刻寫下光緒十二年的記憶，",
+          "鎖住河口要道靜靜望著大海，",
+          "鑰匙般守在淡水不讓敵艦長驅！"
+        ],
+        "acrosticClue": {
+          "id": "c11-acrostic",
+          "label": "藏頭暗號：淡水北門鎖鑰",
+          "summary": "詩句首字直讀為「淡・水・北・門・鎖・鑰」，且第四行悄悄留下清朝年份線索！"
+        },
+        "acrosticSuccessMsg": "✨ 暗號解開了！「淡・水・北・門・鎖・鑰」——而且你有注意到第四行提到的「光緒十二年」嗎？繼續翻開下一份檔案核對年份！",
+        "paragraphs": [
+          "走進新北市淡水區的滬尾礮臺，石刻大門上寫著氣勢宏偉的「北門鎖鑰」四個大字，可是四座大砲座裡卻空蕩蕩的。",
+          "售票亭旁的老管理員笑著塞給我們一張泛黃詩籤，說讀懂裡頭的暗號，就能解開這座礮臺和清法戰爭的真正關係！"
+        ]
+      },
+      {
+        "id": "doc-11-2",
+        "tabLabel": "檔案二｜戰史與剖面圖",
+        "docType": "清法戰爭海防檔案",
+        "docDate": "1884–1889 年",
+        "author": "淡水文史研究站",
+        "taskType": "highlight",
+        "taskTitle": "對照時間軸與建築剖面圖，找出 2 個關鍵證據：① 戰爭與礮臺興建的年份差 ② 礮臺怎麼藏起自己。",
+        "hint": "提示：一個在講「1884 年滬尾之役」和「1886 年起興建」，另一個在講「高厚土坡」的隱蔽式設計喔！",
+        "diagram": "\n<div class=\"artifact-wrap\">\n  <svg viewBox=\"0 0 640 318\" xmlns=\"http://www.w3.org/2000/svg\" role=\"img\" aria-label=\"清法戰爭滬尾之役與滬尾礮臺興建時間軸暨隱蔽式構造剖面圖\" style=\"width:100%;height:auto;display:block;border-radius:10px;background:#fcf7ea;border:1.5px solid #c9b896;\">\n    <!-- 標題列 -->\n    <rect x=\"0\" y=\"0\" width=\"640\" height=\"40\" fill=\"#e9dfc7\"/>\n    <text x=\"22\" y=\"26\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#2c241d\">歷史檔案圖解・清法戰爭「滬尾之役」與滬尾礮臺興建對照</text>\n\n    <!-- 上半部：時間軸 -->\n    <rect x=\"18\" y=\"52\" width=\"604\" height=\"114\" rx=\"8\" fill=\"#fffdf7\" stroke=\"#d4c5a8\" stroke-width=\"1.2\"/>\n    <text x=\"34\" y=\"73\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#7c2824\">① 關鍵時間軸（先有戰爭，還是先有這座礮臺？）</text>\n    <line x1=\"64\" y1=\"112\" x2=\"576\" y2=\"112\" stroke=\"#8a7a68\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\n    <!-- 1884 年節點 -->\n    <circle cx=\"152\" cy=\"112\" r=\"9\" fill=\"#9e2a2b\"/>\n    <text x=\"152\" y=\"96\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"12.5\" font-weight=\"700\" fill=\"#9e2a2b\">1884 年 10 月</text>\n    <text x=\"152\" y=\"135\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2c241d\">清法戰爭「滬尾之役」</text>\n    <text x=\"152\" y=\"151\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"10.5\" fill=\"#5f5041\">孫開華等部隊於沙崙伏擊擊退法軍</text>\n\n    <!-- 箭頭差兩年 -->\n    <rect x=\"274\" y=\"97\" width=\"92\" height=\"28\" rx=\"14\" fill=\"#faebd2\" stroke=\"#c59f56\" stroke-width=\"1.2\"/>\n    <text x=\"320\" y=\"115\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"11\" font-weight=\"700\" fill=\"#855b14\">戰後加強海防 →</text>\n\n    <!-- 1886 年節點 -->\n    <circle cx=\"488\" cy=\"112\" r=\"9\" fill=\"#274463\"/>\n    <text x=\"488\" y=\"96\" text-anchor=\"middle\" font-family=\"JetBrains Mono, monospace\" font-size=\"12.5\" font-weight=\"700\" fill=\"#274463\">1886 年起興建</text>\n    <text x=\"488\" y=\"135\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#2c241d\">滬尾礮臺（題字：北門鎖鑰）</text>\n    <text x=\"488\" y=\"151\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"10.5\" fill=\"#5f5041\">劉銘傳籌建，約 1889 年陸續完工</text>\n\n    <!-- 下半部：建築剖面圖對照 -->\n    <g transform=\"translate(18, 178)\">\n      <rect x=\"0\" y=\"0\" width=\"294\" height=\"126\" rx=\"8\" fill=\"#faf0ee\" stroke=\"#ddb5ab\" stroke-width=\"1.2\"/>\n      <text x=\"14\" y=\"21\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#842029\">傳統露明式砲台（容易被瞄準）</text>\n      <!-- 海面與軍艦砲線 -->\n      <rect x=\"10\" y=\"92\" width=\"110\" height=\"22\" fill=\"#bdd6e2\"/>\n      <polygon points=\"22,92 86,92 78,104 28,104\" fill=\"#4f5b66\"/>\n      <line x1=\"76\" y1=\"84\" x2=\"180\" y2=\"52\" stroke=\"#9e2a2b\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n      <polygon points=\"184,51 175,49 178,57\" fill=\"#9e2a2b\"/>\n      <!-- 高聳磚牆暴露砲身 -->\n      <rect x=\"184\" y=\"42\" width=\"66\" height=\"60\" fill=\"#b86b52\"/>\n      <rect x=\"168\" y=\"34\" width=\"24\" height=\"8\" rx=\"2\" fill=\"#3a332e\"/>\n      <line x1=\"120\" y1=\"102\" x2=\"282\" y2=\"102\" stroke=\"#8a7a68\" stroke-width=\"2\"/>\n      <text x=\"147\" y=\"119\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"10.2\" fill=\"#7c2824\">牆高醒目 → 敵艦遠看就是清楚靶心</text>\n    </g>\n\n    <g transform=\"translate(328, 178)\">\n      <rect x=\"0\" y=\"0\" width=\"294\" height=\"126\" rx=\"8\" fill=\"#edf4ee\" stroke=\"#9ebfa9\" stroke-width=\"1.2\"/>\n      <text x=\"14\" y=\"21\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"11.5\" font-weight=\"700\" fill=\"#234f36\">② 滬尾礮臺「隱蔽式」覆土設計</text>\n      <!-- 海面與飛過頭頂的砲彈線 -->\n      <rect x=\"10\" y=\"92\" width=\"90\" height=\"22\" fill=\"#bdd6e2\"/>\n      <polygon points=\"18,92 74,92 67,104 24,104\" fill=\"#4f5b66\"/>\n      <line x1=\"68\" y1=\"80\" x2=\"245\" y2=\"44\" stroke=\"#2e6b48\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n      <polygon points=\"250,43 241,41 243,49\" fill=\"#2e6b48\"/>\n      <!-- 高厚土坡遮蔽 -->\n      <path d=\"M 100,102 L 154,52 L 194,52 L 194,102 Z\" fill=\"#8f9e6d\" stroke=\"#5e6b42\" stroke-width=\"1.5\"/>\n      <!-- 藏在低處的兵房彈藥庫與後膛砲 -->\n      <rect x=\"194\" y=\"64\" width=\"38\" height=\"38\" fill=\"#d9cbb0\" stroke=\"#7c6e58\"/>\n      <text x=\"213\" y=\"87\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"8.5\" fill=\"#4a3d31\">兵房</text>\n      <rect x=\"232\" y=\"54\" width=\"34\" height=\"48\" fill=\"#c7b99e\" stroke=\"#7c6e58\"/>\n      <text x=\"249\" y=\"82\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"8.5\" fill=\"#4a3d31\">砲座</text>\n      <rect x=\"220\" y=\"48\" width=\"22\" height=\"6\" rx=\"2\" fill=\"#2c241d\" transform=\"rotate(-14 230 51)\"/>\n      <line x1=\"100\" y1=\"102\" x2=\"282\" y2=\"102\" stroke=\"#5e6b42\" stroke-width=\"2\"/>\n      <text x=\"147\" y=\"119\" text-anchor=\"middle\" font-family=\"Noto Sans TC, sans-serif\" font-size=\"10.2\" fill=\"#234f36\">土坡遮蔽低處砲座 → 敵艦很難瞄準！</text>\n    </g>\n  </svg>\n</div>\n",
+        "requiredClues": [
+          "c11-year-1886",
+          "c11-hidden-design"
+        ],
+        "paragraphs": [
+          "[[c11-decoy-courbet|1884 年清法戰爭期間，法軍遠東艦隊由孤拔將軍指揮，在基隆與淡水外海不斷發動攻擊與封鎖]]。",
+          "[[c11-year-1886|當年 10 月的「滬尾之役」（光緒 10 年），清軍提督孫開華等部隊與地方鄉勇靠著沙崙樹叢伏擊擊退法軍；而眼前的滬尾礮臺，其實是戰後劉銘傳為了亡羊補牢，才在 1886 年（光緒 12 年）起聘請德國工程師興建的新式砲台]]。",
+          "它和傳統城堡很不一樣：[[c11-hidden-design|外圍築起高厚的覆土斜坡、把兵房、彈藥庫和砲座都藏進低處，讓海上敵艦遠看很難直接瞄準，這就是「隱蔽式」防禦設計]]。"
+        ],
+        "clues": {
+          "c11-year-1886": {
+            "label": "1884 戰爭在先・1886 礮臺在後",
+            "summary": "1884 年滬尾之役靠沙崙伏擊戰退敵；滬尾礮臺是戰後 1886 年起才興建。",
+            "feedback": "收下最重要的歷史時間卡！原來「光緒十二年」就是 1886 年，足足晚了兩年呢！"
+          },
+          "c11-hidden-design": {
+            "label": "隱蔽式高厚覆土設計",
+            "summary": "用高厚土坡遮掩低處砲座、兵房與彈藥庫，防止敵艦輕易瞄準。",
+            "feedback": "好聰明的工程智慧！難怪從淡水河邊往上看，根本不太看得出這裡藏著一座大砲台！"
+          },
+          "c11-decoy-courbet": {
+            "label": "孤拔艦隊封鎖基隆淡水",
+            "summary": "法軍孤拔將軍率艦隊在基隆與淡水外海封鎖攻擊。",
+            "isDecoy": true,
+            "decoyMsg": "這是清法戰爭的真實背景喔！不過這頁要找的是「戰爭與礮臺興建的年份差」以及「土坡隱蔽設計」那兩句。"
+          }
+        }
+      },
+      {
+        "id": "doc-11-3",
+        "tabLabel": "檔案三｜烏龍導覽單",
+        "docType": "遊客自製部落格列印稿",
+        "docDate": "2026-12-01",
+        "author": "熱心網友 小蔡",
+        "taskType": "contradiction",
+        "taskTitle": "第一步：點出這篇部落格裡「跟歷史時間軸打架」的那一句烏龍！第二步：挑出證據卡拆穿它。",
+        "hint": "提示：看看網友是不是把「1884 年打法軍的戰役」和「這座滬尾礮臺」混在一起了？",
+        "diagram": "",
+        "requiredClues": [
+          "c11-myth"
+        ],
+        "contradictTarget": "c11-myth",
+        "contradictProofId": "c11-year-1886",
+        "contradictPrompt": "抓到超多人常搞混的歷史誤會了！快從夾板選出直接拆穿它的時間證據卡：",
+        "contradictOptions": [
+          "c11-year-1886",
+          "c11-hidden-design",
+          "c11-acrostic"
+        ],
+        "contradictSuccessMsg": "🎯 完美破案！滬尾礮臺是 1886 年戰後才動工興建的新式砲台，不可能在 1884 年開砲打法軍！真正守住淡水的是岸邊與林投樹叢裡的伏擊戰！",
+        "contradictWrongMsg": "這張線索還沒辦法直接證明「1884 年時礮臺還沒蓋好」喔！快挑出寫著 1884 與 1886 年份對照的那張卡！",
+        "paragraphs": [
+          "淡水半日遊必去！我這次站在滬尾礮臺裡面拍了好多超帥的照片！",
+          "[[c11-decoy-hill|礮臺四周綠樹成蔭，走進厚牆底下的兵房甬道裡，即使大熱天也感覺特別涼快]]。",
+          "不過聽朋友說，[[c11-myth|1884 年清法戰爭打來時，孫開華將軍就是站在這座「北門鎖鑰」滬尾礮臺上，指揮英國阿姆斯壯大砲把登陸淡水沙崙的法軍直接轟回海裡]]，難怪今天裡面只剩空砲座！"
+        ],
+        "clues": {
+          "c11-myth": {
+            "label": "誤傳：1884 年靠滬尾礮臺轟退法軍",
+            "summary": "部落格誤稱 1884 年清法戰爭時孫開華就在這座礮臺指揮大砲轟退法軍。",
+            "feedback": "太犀利了！這可是連許多大人都會搞混的經典誤會，快拿出證據卡替它更正！"
+          },
+          "c11-decoy-hill": {
+            "label": "綠樹成蔭甬道涼快",
+            "summary": "厚牆甬道遮蔭涼爽，適合散步參觀。",
+            "isDecoy": true,
+            "decoyMsg": "這句遊記描述得很貼切喔！破綻在下面那句講到「1884 年站在這座礮臺轟退法軍」的說法。"
+          }
+        }
+      },
+      {
+        "id": "doc-11-4",
+        "tabLabel": "檔案四｜1886 海防規劃桌",
+        "docType": "臺灣巡撫海防核定單",
+        "docDate": "1886 年（光緒 12 年）",
+        "author": "紙隙檔案室・劉銘傳總辦桌",
+        "taskType": "dispatch",
+        "taskTitle": "穿越回 1886 年幫劉銘傳完成滬尾礮臺核定單！依據夾板上的三份證據，蓋下正確的設計與歷史欄位！",
+        "hint": "提示：回頭核對「藏頭詩六字」、「土坡隱蔽剖面圖」與「1884 戰後 1886 興建」的時間線。",
+        "diagram": "",
+        "requiredClues": [],
+        "submitLabel": "🏛️ 蓋印核准・興建北門鎖鑰",
+        "doneLabel": "✓ 滬尾礮臺設計案已核定",
+        "successMsg": "🎯 全數核對正確！你親手把「北門鎖鑰」的正確歷史與隱蔽建築設計印進了淡水檔案冊！",
+        "paragraphs": [
+          "桌上鋪著嶄新的淡水河口海防藍圖。經歷過 1884 年清法戰爭的驚險勝利後，請幫巡撫劉銘傳確認這三項關鍵決定："
+        ],
+        "dispatchFields": [
+          {
+            "key": "plaque",
+            "label": "① 門額石刻題字",
+            "options": [
+              "北門鎖鑰",
+              "南灣明珠",
+              "東港燈塔"
+            ],
+            "answer": "北門鎖鑰",
+            "wrongMsg": "題字不對喔！翻回檔案一，把藏頭詩最後四個字連起來讀一遍：「北・門・鎖・鑰」！"
+          },
+          {
+            "key": "design",
+            "label": "② 防止敵艦瞄準的構造",
+            "options": [
+              "蓋成高高顯眼的紅色大塔樓",
+              "築起高厚土坡、把砲座藏進低處的隱蔽式設計",
+              "直接搭在沒有遮蔽的平緩沙灘上"
+            ],
+            "answer": "築起高厚土坡、把砲座藏進低處的隱蔽式設計",
+            "wrongMsg": "這樣反而容易變成海上軍艦的大靶心！再看一眼檔案二的剖面圖吧！"
+          },
+          {
+            "key": "era",
+            "label": "③ 礮臺的正確興建背景",
+            "options": [
+              "1884 年清法戰爭前早已完工、直接轟沉法軍艦隊",
+              "1884 年滬尾之役戰後，劉銘傳於 1886 年起加強海防興建",
+              "1635 年安平古堡工匠順手多蓋的倉庫"
+            ],
+            "answer": "1884 年滬尾之役戰後，劉銘傳於 1886 年起加強海防興建",
+            "wrongMsg": "時間搞混囉！記住我們剛破解的烏龍——它是 1884 年戰後，才從 1886 年起興建的喔！"
+          }
+        ]
+      }
+    ],
+    "epilogue": {
+      "title": "沉默卻強大的「北門鎖鑰」！",
+      "body": "揭曉答案後，網友小蔡驚呼：「原來我一直以為大砲轟走法軍的是這裡，難怪石門刻著『光緒十二年』！」\n\n事實上，1884 年清法戰爭「滬尾之役」時，淡水原本的舊土壘砲台簡陋又在戰前多遭艦砲破壞，清軍能贏下這場在台少見的陸上大捷，靠的是孫開華等部隊、團練與鄉勇在沙崙樹叢裡奮勇伏擊。戰後，臺灣首任巡撫劉銘傳深深明白不能只靠運氣，才在 1886 年（光緒 12 年）起聘請德國工程師規劃、引進英國製阿姆斯壯後膛砲，打造出隱身土坡後的新式滬尾礮臺（約 1889 年陸續完工）。\n\n雖然這座礮臺後來沒有再對法國軍艦開過一砲，原始大砲也多已在日治時期拆除，但它卻靜靜見證了台灣走向海防現代化的轉捩點——下次去淡水走進涼爽的兵房甬道時，記得抬頭看看那四個沉穩的「北門鎖鑰」大字喔！",
+      "discussionPrompts": [
+        "打贏一場仗卻還是立刻花力氣加強新礮臺，你覺得劉銘傳是太擔心，還是想得很遠？生活裡有沒有類似「先做好準備」的例子？",
+        "為什麼把礮臺「藏在土坡後面」反而比「蓋得高大威風」更安全？如果讓你設計一座保護家園的秘密基地，你會怎麼藏？"
+      ],
+      "scienceNoteTitle": "真實歷史與軍事科技彩蛋：什麼是「後膛砲」？",
+      "scienceNote": "早期的老式大砲多半是「前膛砲」，砲兵得冒險站到砲口前面塞火藥跟砲彈，又慢又危險；滬尾礮臺引進的英國製「阿姆斯壯後膛砲」改從砲身後方裝填，不但裝彈速度快得多、射程與準確度提升，砲兵也能躲在厚實掩體後方操作。加上外牆刻意以覆土斜坡遮掩，成為台灣清法戰爭後海防現代化最具代表性的國定古蹟之一！",
+      "keywords": "滬尾礮臺 · 清法戰爭 · 滬尾之役 · 劉銘傳 · 北門鎖鑰"
     }
   }
 ];
